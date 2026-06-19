@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dbc2ouy89.github.io/home-h5-leyu-com-cn/sitemap.xml
