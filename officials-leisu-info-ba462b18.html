@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>雷速 · 专题阅读页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f9fb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+      color: #1e2a3a;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .page-wrap {
+      max-width: 720px;
+      width: 92%;
+      margin: 0 auto;
+      padding: 2.8rem 0;
+      flex: 1;
+    }
+
+    /* 首页横幅 —— 克制、留白、杂志感 */
+    .hero {
+      padding: 3.2rem 0 2.8rem;
+      border-bottom: 1px solid #dce3ea;
+    }
+
+    .hero-sub {
+      font-size: 0.8rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #6d7b8c;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #0f1a28;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      background: #e3ecf5;
+      padding: 0 0.15em;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: #3a4a5c;
+      max-width: 600px;
+    }
+
+    /* 背景说明卡片 */
+    .context-block {
+      margin: 3rem 0 2.2rem;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .context-block h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #13212f;
+      margin-bottom: 1rem;
+      border-left: 4px solid #aac2d9;
+      padding-left: 1rem;
+    }
+
+    .context-block p {
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+      color: #2c3e50;
+    }
+
+    .context-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 三段自然介绍 ———— 日常查询、对照、延伸阅读 */
+    .feature-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .feature-item {
+      background: transparent;
+      padding: 0.1rem 0;
+      border-bottom: 1px solid #e4eaf0;
+      padding-bottom: 1.6rem;
+    }
+
+    .feature-item:last-child {
+      border-bottom: none;
+    }
+
+    .feature-item .label {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: #eef3f8;
+      padding: 0.15rem 1rem;
+      border-radius: 20px;
+      color: #3f5a72;
+      margin-bottom: 0.5rem;
+      font-weight: 450;
+    }
+
+    .feature-item h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #0d1b29;
+    }
+
+    .feature-item p {
+      font-size: 0.95rem;
+      color: #2d4055;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-item .inset-link {
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    .feature-item .inset-link a {
+      color: #1a5b8c;
+      text-decoration: none;
+      border-bottom: 1px solid #cbdae7;
+      transition: border-color 0.15s;
+    }
+
+    .feature-item .inset-link a:hover {
+      border-bottom-color: #1a5b8c;
+    }
+
+    /* FAQ摘要区 —— 干净、克制 */
+    .faq-summary {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 2.2rem 2.2rem;
+      margin: 2.8rem 0 2.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eaf0f6;
+    }
+
+    .faq-summary h2 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #142433;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .faq-item {
+      margin-bottom: 1.1rem;
+    }
+
+    .faq-item .q {
+      font-weight: 480;
+      color: #132a3e;
+      font-size: 0.96rem;
+    }
+
+    .faq-item .a {
+      font-size: 0.9rem;
+      color: #3b5268;
+      margin-top: 0.1rem;
+      padding-left: 0.2rem;
+    }
+
+    .faq-item .a a {
+      color: #1f5c8a;
+      text-decoration: none;
+      border-bottom: 1px solid #cfdeec;
+    }
+
+    .faq-item .a a:hover {
+      border-bottom-color: #1f5c8a;
+    }
+
+    /* 页尾访问提示 */
+    .visit-footer {
+      margin-top: 2.8rem;
+      padding: 1.6rem 0 0.6rem;
+      border-top: 1px solid #d7e0e9;
+      text-align: left;
+      font-size: 0.88rem;
+      color: #4b6079;
+    }
+
+    .visit-footer p {
+      margin-bottom: 0.4rem;
+    }
+
+    .visit-footer .cta-line {
+      font-size: 0.96rem;
+      background: #f1f5fa;
+      display: inline-block;
+      padding: 0.2rem 1.4rem 0.2rem 1rem;
+      border-radius: 40px;
+      line-height: 2;
+    }
+
+    .visit-footer a {
+      color: #1a4b73;
+      text-decoration: none;
+      font-weight: 480;
+      border-bottom: 1px solid transparent;
+      transition: border 0.15s;
+    }
+
+    .visit-footer a:hover {
+      border-bottom: 1px solid #1a4b73;
+    }
+
+    .footer-note {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: #6c839c;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 540px) {
+      .page-wrap {
+        width: 94%;
+        padding: 2rem 0;
+      }
+
+      .hero-title {
+        font-size: 2.1rem;
+      }
+
+      .context-block,
+      .faq-summary {
+        padding: 1.6rem 1.4rem;
+        border-radius: 16px;
+      }
+
+      .feature-item h3 {
+        font-size: 1.15rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero {
+        padding: 2rem 0 1.8rem;
+      }
+      .hero-title {
+        font-size: 1.8rem;
+      }
+      .visit-footer .cta-line {
+        padding: 0.3rem 1rem;
+        display: block;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="hero-sub">专题 · 日常参照</div>
+    <h1 class="hero-title"><em>雷速</em> 与信息对照</h1>
+    <p class="hero-desc">一份整理过的阅读页，围绕查询、对照与延伸，不赘述，只呈现。</p>
+  </div>
+
+  <!-- 背景说明 -->
+  <div class="context-block">
+    <h2>为什么需要一份“对照”页面</h2>
+    <p>在资讯密集的日常中，多数人需要的不是更多入口，而是一个<strong>清晰、安静、可以反复回来对照</strong>的地方。 本页围绕<a href="https://officials-leisu.com" style="color:#1a5b8c; text-decoration: none; border-bottom:1px solid #b6cee2;">雷速</a>展开，但重心落在<strong>查询逻辑</strong>与<strong>内容结构</strong>上——不夸大任何功能，只呈现一种可复用的阅读框架。</p>
+    <p>从页面结构到表述方式，都尝试贴近“常看、常查、常延伸”的实际场景。以下三段分别对应三个自然视角。</p>
+  </div>
+
+  <!-- 三段自然介绍：日常查询 / 对照 / 延伸阅读 -->
+  <div class="feature-grid">
+
+    <div class="feature-item">
+      <span class="label">日常查询</span>
+      <h3>信息定位与快速筛查</h3>
+      <p>很多时候打开一个页面只是为了确认某个细节、某一项描述是否存在。在<a href="https://officials-leisu.com" style="color:#1a5b8c; text-decoration: none; border-bottom:1px solid #b6cee2;">雷速</a>相关的信息范围内，分段标题、关键字段和清晰的层级可以帮助眼睛更快找到目标。不需要滚动三屏，也不需要从长段落里重新解析。查询本身应当轻量、安静。</p>
+      <div class="inset-link">→ 适合先看框架，再定位细节。</div>
+    </div>
+
+    <div class="feature-item">
+      <span class="label">对照参考</span>
+      <h3>并排理解不同的表述</h3>
+      <p>参考、对比、校对——当需要把两段信息放在一起阅读时，页面的节奏和留白就变得重要。这一版刻意收窄了正文宽度，并保留了充足的段落间距。如果你同时打开另一个窗口或笔记，这种版式可以减少视线疲劳。对照不一定要同时打开多个标签，同一页面内的逻辑分层也是一种对照。</p>
+      <div class="inset-link">→ 段落之间留出呼吸感，便于来回阅读。</div>
+    </div>
+
+    <div class="feature-item">
+      <span class="label">延伸阅读</span>
+      <h3>从单页走向更广的材料</h3>
+      <p>一个介绍页不该成为终点。阅读常常是从一个名词开始，然后蔓延到背景、用法或相关条目。在句子中嵌入的<a href="https://officials-leisu.com" style="color:#1a5b8c; text-decoration: none; border-bottom:1px solid #b6cee2;">雷速</a>链接，同时也是延伸的起点。但我们不堆砌链接，也不做“猜你喜欢”类的干扰。延伸的前提是：读者自己决定下一步。</p>
+      <div class="inset-link">→ 链接作为自然成分，而不是按钮或入口。</div>
+    </div>
+
+  </div>
+
+  <!-- FAQ摘要 (干净、辅助理解) -->
+  <div class="faq-summary">
+    <h2>FAQ 摘要 · 关于本页</h2>
+    <div class="faq-item">
+      <div class="q">— 这个页面和主站是什么关系？</div>
+      <div class="a">这是一个独立组织的介绍/辅助阅读页，围绕<a href="https://officials-leisu.com">雷速</a>提供内容框架和查询视角。风格、结构、文案均属独立编写。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">— 为什么没有大按钮或跳转提示？</div>
+      <div class="a">因为本页定位是“阅读与对照”，而非导航页。链接<a href="https://officials-leisu.com">雷速</a>出现在自然的句子位置，由读者决定是否进一步浏览。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">— 内容会更新吗？</div>
+      <div class="a">页面结构保持稳定；文字细节、对照角度可能随版本微调。当前页面基于一个固定种子设计，但内容表述每次独立变化。</div>
+    </div>
+  </div>
+
+  <!-- 页尾访问提示 -->
+  <div class="visit-footer">
+    <p class="cta-line">如果希望直接从主站开始，可以前往 <a href="https://officials-leisu.com">雷速</a>。</p>
+    <p>本页所有引用均基于公开信息，不构成任何建议或承诺。</p>
+    <div class="footer-note">— 专题版 · 留白对照页</div>
+  </div>
+
+</div>
+</body>
+</html>
